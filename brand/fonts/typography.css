@@ -1,0 +1,37 @@
+/* Elyze demo type. Needs fonts.css loaded first.
+   Headings: Playfair Display (matches the weight and round "e" of the logo).
+   Body and UI: Jost.  Bangla: Hind Siliguri.  Script accent: Pinyon Script (one word or short line, max once per screen).
+   Old site used Halant / Roboto / Sarabun; these replace them (Playfair is closer to the logo lettering). */
+:root {
+  --font-display: "Playfair Display", "Hind Siliguri", Georgia, serif;
+  --font-body: "Jost", "Hind Siliguri", system-ui, sans-serif;
+  --font-bangla: "Hind Siliguri", "Jost", sans-serif;
+  --font-script: "Pinyon Script", "Playfair Display", cursive;
+
+  /* fluid scale: phone -> desktop */
+  --text-xs: 0.8125rem;                            /* 13px labels */
+  --text-sm: 0.9375rem;                            /* 15px captions */
+  --text-base: 1.0625rem;                          /* 17px body */
+  --text-lg: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+  --text-h4: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-h3: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --text-h2: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --text-h1: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  --text-script: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-body: 1.65;
+  --tracking-eyebrow: 0.18em;
+}
+
+/* reference roles (the site can copy or adapt these) */
+.t-h1 { font: 500 var(--text-h1)/var(--leading-tight) var(--font-display); letter-spacing: -0.01em; }
+.t-h2 { font: 500 var(--text-h2)/var(--leading-tight) var(--font-display); }
+.t-h3 { font: 500 var(--text-h3)/var(--leading-snug) var(--font-display); }
+.t-h4 { font: 500 var(--text-h4)/var(--leading-snug) var(--font-body); }
+.t-body { font: 400 var(--text-base)/var(--leading-body) var(--font-body); }
+.t-lead { font: 300 var(--text-lg)/var(--leading-body) var(--font-body); }
+.t-eyebrow { font: 500 var(--text-xs)/1 var(--font-body); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; }
+.t-script { font: 400 var(--text-script)/1 var(--font-script); }
+.t-bangla { font-family: var(--font-bangla); line-height: 1.8; }

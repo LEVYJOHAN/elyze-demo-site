@@ -1,0 +1,49 @@
+/* Elyze demo colours = the OLD SITE's own palette (exact values from mirror/ CSS).
+   Components use the ROLE variables (--color-*). */
+:root {
+  /* old site, exact */
+  --elyze-gold: #BDA86E;  /* main brand gold: buttons, highlights, icons (147 uses) */
+  --elyze-gold-deep: #BD9639;  /* gold text on black (19 uses) */
+  --elyze-bronze: #83744A;  /* darker gold fills */
+  --elyze-cream: #F6E7BD;  /* services section background */
+  --elyze-black: #000000;  /* dark sections, dark buttons, headings */
+  --elyze-charcoal: #212529;  /* dark strips and cards (31 uses) */
+  --elyze-header: #241F1A;  /* header bar */
+  --elyze-white: #FFFFFF;  /* page background, text on dark */
+  --elyze-ink: #333333;  /* body text */
+
+  /* derived, only where the old site had nothing usable */
+  --elyze-muted: #5C5C5C;  /* secondary text (old #7A7A7A fails contrast on white, 4.29:1) */
+  --elyze-border: #E9DDBB;  /* dividers and card edges, from the cream */
+  --elyze-dark-muted: #B8B2A6;  /* secondary text on black */
+  --elyze-danger: #B6322D;  /* form errors */
+  --elyze-success: #21763C;  /* form confirmations */
+  --elyze-whatsapp: #1D7D3E;  /* WhatsApp button, white text */
+
+  /* roles */
+  --color-surface: var(--elyze-white);
+  --color-raised: var(--elyze-white);
+  --color-tint: var(--elyze-cream);
+  --color-border: var(--elyze-border);
+  --color-text: var(--elyze-ink);
+  --color-heading: var(--elyze-black);
+  --color-muted: var(--elyze-muted);
+  --color-primary: var(--elyze-black);
+  --color-primary-hover: var(--elyze-header);
+  --color-on-primary: var(--elyze-white);
+  --color-gold: var(--elyze-gold);
+  --color-gold-text: var(--elyze-bronze);
+  --color-dark-surface: var(--elyze-black);
+  --color-dark-raised: var(--elyze-header);
+  --color-dark-strip: var(--elyze-charcoal);
+  --color-dark-text: var(--elyze-white);
+  --color-dark-muted: var(--elyze-dark-muted);
+  --color-dark-gold: var(--elyze-gold);
+  --color-dark-gold-strong: var(--elyze-gold-deep);
+  --color-danger: var(--elyze-danger);
+  --color-success: var(--elyze-success);
+  --color-whatsapp: var(--elyze-whatsapp);
+
+  --gradient-gold: linear-gradient(135deg in oklch, #83744A, #BDA86E 45%, #E3D3A1 70%, #BD9639);
+  --focus-ring: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-gold-text);
+}
