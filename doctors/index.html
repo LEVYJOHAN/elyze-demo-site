@@ -907,6 +907,78 @@
     .faq-item::details-content { transition: none; }
   }
 
+  /* ---------- before & after: filter chips, poster cards, popup ---------- */
+  .results { position: relative; padding: clamp(90px, 10vw, 140px) clamp(24px, 3.4vw, 56px); background: linear-gradient(180deg, #F4ECDD 0%, #FAF5EB 100%); }
+  .results::before { content: ""; position: absolute; top: 0; left: 50%; translate: -50% 0; width: min(1240px, 100% - 48px); height: 1px; background: linear-gradient(90deg, transparent, rgb(189 168 110 / .6), transparent); }
+  .results-inner { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; }
+  .results-head { text-align: center; margin-bottom: clamp(30px, 3.4vw, 44px); }
+  .results .eyebrow { display: inline-flex; align-items: center; gap: 14px; margin: 0; font: 500 var(--text-xs)/1 var(--font-body); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--color-gold-text); }
+  .results .eyebrow::before, .results .eyebrow::after { content: ""; width: 36px; height: 1px; background: currentColor; }
+  .results h2 { font: 500 clamp(2.2rem, 1.5rem + 2.4vw, 3.5rem)/1.08 var(--font-display); color: #14110D; margin: 18px 0 14px; }
+  .results h2 em { font-style: normal; background: linear-gradient(180deg, #C9AE6A 0%, #A88C4C 60%, #8A7240 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .results-lead { margin: 0 auto; max-width: 560px; font-size: 16px; line-height: 1.7; color: #4A443B; }
+  .results .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 18px; }
+  .results .chip { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgb(131 116 74 / .55); color: #3B352C; font: 500 14px/1 var(--font-body); letter-spacing: .04em; transition: background .25s, color .25s, border-color .25s; }
+  .results .chip:hover { border-color: #14110D; }
+  .results .chip[aria-pressed="true"] { background: #14110D; border-color: #14110D; color: #F0DFA8; }
+  .results-count { margin: 0 0 clamp(30px, 3.4vw, 44px); text-align: center; font-size: 13.5px; color: #6B6152; }
+  .rgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(14px, 1.4vw, 20px); }
+  .rcard { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: #FBF7EF; border: 1px solid rgb(201 178 122 / .45);
+           box-shadow: 0 18px 40px rgb(60 46 20 / .1); transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s; }
+  .rcard[hidden] { display: none; }
+  .rcard-media { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #EFE5D0; }
+  .rcard-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  .rcard-body { display: flex; flex-direction: column; flex: 1; padding: 16px 16px 14px; }
+  .rcard-tag { font: 600 10.5px/1.3 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--elyze-bronze); }
+  .rcard h3 { margin: 6px 0 6px; font: 500 1.28rem/1.15 var(--font-display); color: #14110D; }
+  .rcard-desc { margin: 0 0 14px; font-size: 13.5px; line-height: 1.5; color: #4A443B; }
+  .rcard-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid rgb(189 168 110 / .4); }
+  .rcard-open { font: 500 12.5px/1.3 var(--font-body); letter-spacing: .06em; color: #3B352C; }
+  .rcard-open::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+  .rcard-open:focus-visible { outline: none; }
+  .rcard:has(.rcard-open:focus-visible) { outline: 2px solid var(--elyze-gold); outline-offset: 4px; }
+  .rcard .scard-go { width: 32px; height: 32px; }
+  .rcard:hover { transform: translateY(-6px); box-shadow: 0 28px 56px rgb(60 46 20 / .18), 0 0 0 1px rgb(201 178 122 / .7); }
+  .rcard:hover .rcard-media img { transform: scale(1.04); }
+  .rcard:hover .scard-go { background: var(--elyze-gold); color: #14110D; translate: 3px 0; }
+  .results-note { margin: clamp(28px, 3vw, 40px) 0 0; text-align: center; font-size: 12.5px; letter-spacing: .04em; color: #7A705F; }
+
+  .res-dialog { width: min(1000px, 100% - 32px); max-height: min(92vh, 900px); padding: 0; border: 1px solid rgb(189 168 110 / .55); border-radius: 4px; background: #FBF8F1; color: var(--color-text);
+                box-shadow: inset 0 0 0 14px #FBF8F1, inset 0 0 0 15px rgb(189 168 110 / .65), 0 40px 120px rgb(0 0 0 / .55); overflow: auto; overscroll-behavior: contain; }
+  .res-dialog::backdrop { background: rgb(12 10 7 / .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .res-dialog[open] { animation: docIn .45s cubic-bezier(.2,.7,.2,1); }
+  .res-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: center; padding: clamp(40px, 4.6vw, 60px) clamp(32px, 4.6vw, 64px); clear: both; }
+  .res-photo { margin: 0; padding: 7px; border-radius: 14px; background: #F1E7CF; border: 1px solid #C9B27A; box-shadow: 0 22px 44px rgb(36 31 26 / .16); }
+  .res-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; background: #EFE5D0; transition: opacity .25s; }
+  .res-tag { margin: 0; font: 600 11.5px/1.3 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--elyze-bronze); }
+  .res-body h3 { margin: 10px 0 14px; font: 500 clamp(2rem, 1.5rem + 1.4vw, 2.8rem)/1.08 var(--font-display); color: #14110D; }
+  .res-desc { margin: 0 0 16px; font-size: 16.5px; line-height: 1.65; color: #3B352C; }
+  .res-fine { margin: 0 0 28px; padding-top: 16px; border-top: 1px solid rgb(189 168 110 / .4); font-size: 14px; line-height: 1.6; color: #6B6152; }
+  .res-actions { display: grid; gap: 12px; max-width: 300px; margin-bottom: 34px; }
+  .res-actions .btn { padding: 0 22px; }
+  .res-wa { border: 1px solid rgb(131 116 74 / .6); color: #14110D; }
+  .res-wa svg { width: 18px; height: 18px; color: #1F9E55; }
+  .res-wa:hover { background: #14110D; color: #fff; border-color: #14110D; }
+  .res-nav { display: flex; align-items: center; gap: 16px; }
+  .res-step { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--elyze-gold); color: var(--elyze-bronze); transition: background .25s, color .25s; }
+  .res-step:hover { background: var(--elyze-gold); color: #14110D; }
+  .res-step svg { width: 18px; height: 18px; }
+  .res-pos { min-width: 64px; text-align: center; font: italic 500 15px/1 var(--font-display); color: #6B6152; letter-spacing: .04em; }
+  @media (max-width: 1099px) {
+    .rgrid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * clamp(24px, 3.4vw, 56px)); padding: 6px clamp(24px, 3.4vw, 56px) 22px; scroll-padding-inline: clamp(24px, 3.4vw, 56px); scrollbar-width: none; }
+    .rgrid::-webkit-scrollbar { display: none; }
+    .rcard { flex: none; width: min(40vw, 300px); scroll-snap-align: start; }
+    .rcard:hover { transform: none; }
+  }
+  @media (max-width: 760px) {
+    .results .chips { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; margin-inline: -24px; padding: 0 24px 6px; scrollbar-width: none; }
+    .results .chip { flex: none; }
+    .res-grid { grid-template-columns: 1fr; gap: 26px; padding: 70px 22px 30px; }
+    .res-photo { max-width: 420px; margin: 0 auto; width: 100%; }
+    .res-nav { justify-content: center; }
+  }
+  @media (max-width: 560px) { .rcard { width: 70vw; } }
+
   /* ---------- doctors page ---------- */
   .dhero { position: relative; isolation: isolate; overflow: hidden; overflow: clip; color: #fff; padding: clamp(140px, 13vw, 184px) clamp(24px, 3.4vw, 56px) clamp(72px, 7vw, 100px); background: #120E0A; text-align: center; }
   .dhero::before { content: ""; position: absolute; inset: -12px; z-index: -2; background: url("../assets/photos/clinic/slides/reception-desktop.webp") center 45% / cover no-repeat; filter: brightness(.4) saturate(.85) blur(2px); }
@@ -1019,7 +1091,7 @@
 <header class="bar" id="bar" aria-label="Site">
   <a class="bar-logo" href="../" aria-label="Elyze Aesthetic Clinic, back to top"><img src="../brand/logo/elyze-logo-gold.svg" alt="Elyze" width="87" height="42"></a>
   <nav class="bar-nav" aria-label="Main">
-    <a href="../#treatments">Treatments</a><a href="../#signature">Signature treatments</a><a href="./" aria-current="page">Doctors</a><a href="#">Before &amp; after</a><a class="optional" href="#">Blog</a><a href="../#about">About</a><a href="../#visit">Contact</a>
+    <a href="../#treatments">Treatments</a><a href="../#signature">Signature treatments</a><a href="./" aria-current="page">Doctors</a><a href="../#results">Before &amp; after</a><a class="optional" href="#">Blog</a><a href="../#about">About</a><a href="../#visit">Contact</a>
   </nav>
   <div class="bar-act">
     <a class="bar-phone" href="tel:+8809678771955"><span class="ring"><svg aria-hidden="true"><use href="#i-phone"/></svg></span>09678-771955</a>
@@ -1327,7 +1399,7 @@
           <li><a href="../#signature">Signature treatments</a></li>
           <li><a href="./" aria-current="page">Our doctors</a></li>
           <li><a href="../#stories">Patient stories</a></li>
-          <li><a href="#">Before &amp; after</a></li>
+          <li><a href="../#results">Before &amp; after</a></li>
           <li><a href="../#faq">FAQ</a></li>
           <li><a href="#">Blog</a></li>
           <li><a href="../#visit">Contact</a></li>
@@ -1392,7 +1464,7 @@
     <button class="icon-btn" data-close aria-label="Close menu"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
   <nav aria-label="Main">
-    <a href="../#treatments">Treatments</a><a href="../#signature">Signature treatments</a><a href="./" aria-current="page">Doctors</a><a href="#">Before &amp; after</a><a href="../#about">About</a><a href="#">Blog</a><a href="../#visit">Contact</a>
+    <a href="../#treatments">Treatments</a><a href="../#signature">Signature treatments</a><a href="./" aria-current="page">Doctors</a><a href="../#results">Before &amp; after</a><a href="../#about">About</a><a href="#">Blog</a><a href="../#visit">Contact</a>
   </nav>
   <a class="btn btn-gold btn-lg" href="../#book">Book a consultation</a>
 </div>
