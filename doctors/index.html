@@ -42,16 +42,16 @@
   .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: linear-gradient(180deg, rgb(0 0 0 / .62) 0%, rgb(0 0 0 / .18) 26%, rgb(0 0 0 / .22) 52%, rgb(0 0 0 / .78) 100%); }
 
-  .hero-head { position: absolute; z-index: 3; inset: 0 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center;
-               gap: clamp(28px, 3.2vw, 60px); padding: max(24px, env(safe-area-inset-top)) clamp(24px, 3.4vw, 56px) 0; }
-  .hero-nav { display: flex; align-items: center; justify-content: flex-end; gap: clamp(20px, 2.2vw, 40px); font: 500 16.5px/1 var(--font-body); letter-spacing: .035em; }
+  .hero-head { position: absolute; z-index: 3; inset: 0 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+               gap: 32px; padding: max(24px, env(safe-area-inset-top)) clamp(24px, 3.4vw, 56px) 0; }
+  .hero-nav { display: flex; align-items: center; gap: clamp(22px, 2.4vw, 42px); font: 500 16.5px/1 var(--font-body); letter-spacing: .035em; }
   .hero-nav a { position: relative; padding: 8px 0; color: #fff; text-shadow: 0 1px 2px rgb(0 0 0 / .45), 0 2px 16px rgb(0 0 0 / .5); }
   .hero-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: var(--elyze-gold); transform: scaleX(0); transition: transform .3s ease; transform-origin: left; }
   .hero-nav a:hover { color: #fff; } .hero-nav a:hover::after { transform: scaleX(1); }
-  .hero-nav.right { justify-content: flex-start; }   /* links sit the same distance from the logo on both sides */
+  .hero-nav.right { justify-content: flex-end; }
 
   /* header Book button: frosted glass + gold edge, different from the solid gold main button */
-  .hero-nav a.btn-glass { gap: 10px; min-height: 50px; padding: 0 24px 0 20px; margin-left: auto; color: #fff; text-shadow: none;
+  .hero-nav a.btn-glass { gap: 10px; min-height: 50px; padding: 0 24px 0 20px; margin-left: 6px; color: #fff; text-shadow: none;
     background: rgb(14 11 8 / .42); backdrop-filter: blur(12px) saturate(1.2); -webkit-backdrop-filter: blur(12px) saturate(1.2);
     border: 1px solid rgb(189 168 110 / .9); box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), 0 6px 24px rgb(0 0 0 / .25);
     font: 500 15.5px/1 var(--font-body); letter-spacing: .04em; }
@@ -60,11 +60,6 @@
   .hero-nav a.btn-glass:hover svg { color: #000; }
   .hero-nav a.btn-glass::after { display: none; }
   .hero-logo img { width: clamp(150px, 13vw, 215px); height: auto; filter: drop-shadow(0 6px 18px rgb(0 0 0 / .45)); }
-  @media (min-width: 961px) and (max-width: 1420px) {   /* keep the right-hand menu inside its half so the logo stays centred */
-    .hero-nav { gap: 18px; font-size: 15.5px; }
-    .hero-nav a.btn-glass { padding: 0 18px 0 16px; font-size: 14.5px; }
-  }
-  @media (min-width: 1181px) and (max-width: 1260px) { .hero-nav { gap: 14px; } }
   .menu-btn { display: none; }
 
   .hero-copy { position: absolute; z-index: 3; left: 50%; bottom: clamp(104px, 14vh, 150px); transform: translateX(-50%);
