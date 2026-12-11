@@ -907,77 +907,6 @@
     .faq-item::details-content { transition: none; }
   }
 
-  /* ---------- before & after: filter chips, poster cards, popup ---------- */
-  .results { position: relative; padding: clamp(90px, 10vw, 140px) clamp(24px, 3.4vw, 56px); background: linear-gradient(180deg, #F4ECDD 0%, #FAF5EB 100%); }
-  .results::before { content: ""; position: absolute; top: 0; left: 50%; translate: -50% 0; width: min(1240px, 100% - 48px); height: 1px; background: linear-gradient(90deg, transparent, rgb(189 168 110 / .6), transparent); }
-  .results-inner { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; }
-  .results-head { text-align: center; margin-bottom: clamp(30px, 3.4vw, 44px); }
-  .results .eyebrow { display: inline-flex; align-items: center; gap: 14px; margin: 0; font: 500 var(--text-xs)/1 var(--font-body); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--color-gold-text); }
-  .results .eyebrow::before, .results .eyebrow::after { content: ""; width: 36px; height: 1px; background: currentColor; }
-  .results h2 { font: 500 clamp(2.2rem, 1.5rem + 2.4vw, 3.5rem)/1.08 var(--font-display); color: #14110D; margin: 18px 0 14px; }
-  .results h2 em { font-style: normal; background: linear-gradient(180deg, #C9AE6A 0%, #A88C4C 60%, #8A7240 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .results-lead { margin: 0 auto; max-width: 560px; font-size: 16px; line-height: 1.7; color: #4A443B; }
-  .results .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 18px; }
-  .results .chip { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgb(131 116 74 / .55); color: #3B352C; font: 500 14px/1 var(--font-body); letter-spacing: .04em; transition: background .25s, color .25s, border-color .25s; }
-  .results .chip:hover { border-color: #14110D; }
-  .results .chip[aria-pressed="true"] { background: #14110D; border-color: #14110D; color: #F0DFA8; }
-  .results-count { margin: 0 0 clamp(30px, 3.4vw, 44px); text-align: center; font-size: 13.5px; color: #6B6152; }
-  .rgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(14px, 1.4vw, 20px); }
-  .rcard { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: #FBF7EF; border: 1px solid rgb(201 178 122 / .45);
-           box-shadow: 0 18px 40px rgb(60 46 20 / .1); transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s; }
-  .rcard[hidden] { display: none; }
-  .rcard-media { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #EFE5D0; }
-  .rcard-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
-  .rcard-body { display: flex; flex-direction: column; flex: 1; padding: 16px 16px 14px; }
-  .rcard-tag { font: 600 10.5px/1.3 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--elyze-bronze); }
-  .rcard h3 { margin: 6px 0 6px; font: 500 1.28rem/1.15 var(--font-display); color: #14110D; }
-  .rcard-desc { margin: 0 0 14px; font-size: 13.5px; line-height: 1.5; color: #4A443B; }
-  .rcard-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid rgb(189 168 110 / .4); }
-  .rcard-open { font: 500 12.5px/1.3 var(--font-body); letter-spacing: .06em; color: #3B352C; }
-  .rcard-open::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
-  .rcard-open:focus-visible { outline: none; }
-  .rcard:has(.rcard-open:focus-visible) { outline: 2px solid var(--elyze-gold); outline-offset: 4px; }
-  .rcard .scard-go { width: 32px; height: 32px; }
-  .rcard:hover { transform: translateY(-6px); box-shadow: 0 28px 56px rgb(60 46 20 / .18), 0 0 0 1px rgb(201 178 122 / .7); }
-  .rcard:hover .rcard-media img { transform: scale(1.04); }
-  .rcard:hover .scard-go { background: var(--elyze-gold); color: #14110D; translate: 3px 0; }
-  .results-note { margin: clamp(28px, 3vw, 40px) 0 0; text-align: center; font-size: 12.5px; letter-spacing: .04em; color: #7A705F; }
-
-  .res-dialog { width: min(1000px, 100% - 32px); max-height: min(92vh, 900px); padding: 0; border: 1px solid rgb(189 168 110 / .55); border-radius: 4px; background: #FBF8F1; color: var(--color-text);
-                box-shadow: inset 0 0 0 14px #FBF8F1, inset 0 0 0 15px rgb(189 168 110 / .65), 0 40px 120px rgb(0 0 0 / .55); overflow: auto; overscroll-behavior: contain; }
-  .res-dialog::backdrop { background: rgb(12 10 7 / .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-  .res-dialog[open] { animation: docIn .45s cubic-bezier(.2,.7,.2,1); }
-  .res-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: center; padding: clamp(40px, 4.6vw, 60px) clamp(32px, 4.6vw, 64px); clear: both; }
-  .res-photo { margin: 0; padding: 7px; border-radius: 14px; background: #F1E7CF; border: 1px solid #C9B27A; box-shadow: 0 22px 44px rgb(36 31 26 / .16); }
-  .res-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; background: #EFE5D0; transition: opacity .25s; }
-  .res-tag { margin: 0; font: 600 11.5px/1.3 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--elyze-bronze); }
-  .res-body h3 { margin: 10px 0 14px; font: 500 clamp(2rem, 1.5rem + 1.4vw, 2.8rem)/1.08 var(--font-display); color: #14110D; }
-  .res-desc { margin: 0 0 16px; font-size: 16.5px; line-height: 1.65; color: #3B352C; }
-  .res-fine { margin: 0 0 28px; padding-top: 16px; border-top: 1px solid rgb(189 168 110 / .4); font-size: 14px; line-height: 1.6; color: #6B6152; }
-  .res-actions { display: grid; gap: 12px; max-width: 300px; margin-bottom: 34px; }
-  .res-actions .btn { padding: 0 22px; }
-  .res-wa { border: 1px solid rgb(131 116 74 / .6); color: #14110D; }
-  .res-wa svg { width: 18px; height: 18px; color: #1F9E55; }
-  .res-wa:hover { background: #14110D; color: #fff; border-color: #14110D; }
-  .res-nav { display: flex; align-items: center; gap: 16px; }
-  .res-step { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--elyze-gold); color: var(--elyze-bronze); transition: background .25s, color .25s; }
-  .res-step:hover { background: var(--elyze-gold); color: #14110D; }
-  .res-step svg { width: 18px; height: 18px; }
-  .res-pos { min-width: 64px; text-align: center; font: italic 500 15px/1 var(--font-display); color: #6B6152; letter-spacing: .04em; }
-  @media (max-width: 1099px) {
-    .rgrid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * clamp(24px, 3.4vw, 56px)); padding: 6px clamp(24px, 3.4vw, 56px) 22px; scroll-padding-inline: clamp(24px, 3.4vw, 56px); scrollbar-width: none; }
-    .rgrid::-webkit-scrollbar { display: none; }
-    .rcard { flex: none; width: min(40vw, 300px); scroll-snap-align: start; }
-    .rcard:hover { transform: none; }
-  }
-  @media (max-width: 760px) {
-    .results .chips { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; margin-inline: -24px; padding: 0 24px 6px; scrollbar-width: none; }
-    .results .chip { flex: none; }
-    .res-grid { grid-template-columns: 1fr; gap: 26px; padding: 70px 22px 30px; }
-    .res-photo { max-width: 420px; margin: 0 auto; width: 100%; }
-    .res-nav { justify-content: center; }
-  }
-  @media (max-width: 560px) { .rcard { width: 70vw; } }
 </style>
 </head>
 <body>
@@ -999,7 +928,7 @@
 <header class="bar" id="bar" aria-label="Site">
   <a class="bar-logo" href="#top" aria-label="Elyze Aesthetic Clinic, back to top"><img src="./brand/logo/elyze-logo-gold.svg" alt="Elyze" width="87" height="42"></a>
   <nav class="bar-nav" aria-label="Main">
-    <a href="#treatments">Treatments</a><a href="#signature">Signature treatments</a><a href="./doctors/">Doctors</a><a href="#results">Before &amp; after</a><a class="optional" href="#">Blog</a><a href="#about">About</a><a href="#visit">Contact</a>
+    <a href="#treatments">Treatments</a><a href="#signature">Signature treatments</a><a href="./doctors/">Doctors</a><a href="./before-after/">Before &amp; after</a><a class="optional" href="#">Blog</a><a href="#about">About</a><a href="#visit">Contact</a>
   </nav>
   <div class="bar-act">
     <a class="bar-phone" href="tel:+8809678771955"><span class="ring"><svg aria-hidden="true"><use href="#i-phone"/></svg></span>09678-771955</a>
@@ -1026,7 +955,7 @@
         <img src="./brand/logo/elyze-logo-3d-440.webp" alt="Elyze Aesthetic Clinic" width="215" height="103" fetchpriority="high">
       </a>
       <nav class="hero-nav right" aria-label="About and contact">
-        <a class="optional" href="#results">Before &amp; after</a><a href="#about">About</a><a href="#visit">Contact</a>
+        <a class="optional" href="./before-after/">Before &amp; after</a><a href="#about">About</a><a href="#visit">Contact</a>
         <a class="btn btn-glass" href="#book"><svg aria-hidden="true"><use href="#i-cal"/></svg>Book appointment</a>
       </nav>
       <button class="menu-btn icon-btn" data-menu aria-label="Open menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
@@ -1357,133 +1286,6 @@
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "VideoObject", "name": "Patient story: Skin & laser journey at Elyze Aesthetic Clinic", "description": "Laser hair removal, HydraFacial, Carbon Laser", "thumbnailUrl": "./assets/video/testimonials/journey-laser-hydrafacial-poster.webp", "contentUrl": "./assets/video/testimonials/journey-laser-hydrafacial-720p.mp4", "uploadDate": "2026-12-05", "duration": "PT1M3S", "transcript": "Elyze has always been one of my most trusted aesthetic clinics. You already know it's been a while since I started my journey with Elyze Aesthetic Clinic, so I thought of sharing a little update. I started treatment with laser hair removal, and now I can barely see any hair growth on my body. It has literally made my life so much easier. I also started with HydraFacial, and honestly it's one of my absolute favourites. I keep coming back for this one. Recently I tried their carbon laser treatment for my pigmentation. It hasn't gone completely yet, because I've only had one session, but I'm really hoping to see good results. I'm genuinely very happy with my results so far. If you want to start your aesthetic journey but don't know where to start, I definitely recommend Elyze, because they are the best.", "inLanguage": "en"}, {"@type": "VideoObject", "name": "Maisha: Microneedling & PRP at Elyze Aesthetic Clinic", "description": "Fashion model, 10 years in the industry", "thumbnailUrl": "./assets/video/testimonials/maisha-model-microneedling-poster.webp", "contentUrl": "./assets/video/testimonials/maisha-model-microneedling-720p.mp4", "uploadDate": "2026-11-26", "duration": "PT54S", "transcript": "Hi everyone, I'm Maisha, a fashion model. I've been modelling for almost ten years. Because of regular makeup and outdoor shoots, sunburn and acne were a constant problem for me. Since coming to Elyze I've been having regular microneedling and PRP, and my skin is much better. It's been almost two months, and my skin has become a lot better, glowing and brighter. My friends have noticed it too. I'm really happy with the treatment, and grateful to Elyze for being with me on my skin journey. Thank you.", "inLanguage": "bn"}, {"@type": "VideoObject", "name": "Patient story: Acne & chemical peel at Elyze Aesthetic Clinic", "description": "Consultation with Dr. Jisa", "thumbnailUrl": "./assets/video/testimonials/acne-chemical-peel-poster.webp", "contentUrl": "./assets/video/testimonials/acne-chemical-peel-720p.mp4", "uploadDate": "2026-11-17", "duration": "PT38S", "transcript": "After living with acne for a long time, she was looking for a treatment she could trust. Following a consultation with Dr. Monira Haque Jisa and a personalised chemical peel at Elyze, she is happy with her results and shares her experience in her own words.", "inLanguage": "bn"}]}</script>
   </section>
 
-  <section class="results" id="results" aria-labelledby="results-title">
-    <span class="side-lines" aria-hidden="true"><i></i><i></i></span>
-    <div class="results-inner">
-      <header class="results-head">
-        <p class="eyebrow">Before &amp; after</p>
-        <h2 id="results-title">Results you can <em>see</em></h2>
-        <p class="results-lead">Real changes from treatments at Elyze. Open any result to see it larger.</p>
-      </header>
-      <div class="chips" role="group" aria-label="Filter results by treatment"><button type="button" class="chip" aria-pressed="true" data-cat="all">All results</button><button type="button" class="chip" aria-pressed="false" data-cat="skin">Skin</button><button type="button" class="chip" aria-pressed="false" data-cat="lips">Lips</button><button type="button" class="chip" aria-pressed="false" data-cat="contour">Face contour</button><button type="button" class="chip" aria-pressed="false" data-cat="body">Body</button></div>
-      <p class="results-count" id="rcount" aria-live="polite">Showing all 10 results</p>
-      <ul class="rgrid" id="rgrid">
-        <li class="rcard" data-cat="skin" data-svc="Skin">
-          <span class="rcard-media"><img src="./assets/photos/before-after/acne-scars-01-440.webp" srcset="./assets/photos/before-after/acne-scars-01-440.webp 440w, ./assets/photos/before-after/acne-scars-01-880.webp 880w" sizes="(max-width: 560px) 70vw, (max-width: 1099px) 40vw, 232px" width="440" height="550" alt="Acne scars, before and after treatment at Elyze" loading="lazy" decoding="async"></span>
-          <span class="rcard-body">
-            <span class="rcard-tag">Skin</span>
-            <h3>Acne scars</h3>
-            <span class="rcard-desc">Marks and uneven texture left by old acne, smoothed and evened out.</span>
-            <span class="rcard-foot"><button class="rcard-open" type="button">View result<span class="sr">: Acne scars</span></button><span class="scard-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-          </span>
-        </li>
-        <li class="rcard" data-cat="skin" data-svc="Skin">
-          <span class="rcard-media"><img src="./assets/photos/before-after/acne-scars-02-440.webp" srcset="./assets/photos/before-after/acne-scars-02-440.webp 440w, ./assets/photos/before-after/acne-scars-02-880.webp 880w" sizes="(max-width: 560px) 70vw, (max-width: 1099px) 40vw, 232px" width="440" height="550" alt="Clear skin, before and after treatment at Elyze" loading="lazy" decoding="async"></span>
-          <span class="rcard-body">
-            <span class="rcard-tag">Skin</span>
-            <h3>Clear skin</h3>
-            <span class="rcard-desc">Active breakouts calmed and redness brought down across the cheek.</span>
-            <span class="rcard-foot"><button class="rcard-open" type="button">View result<span class="sr">: Clear skin</span></button><span class="scard-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-          </span>
-        </li>
-        <li class="rcard" data-cat="skin" data-svc="Skin">
-          <span class="rcard-media"><img src="./assets/photos/before-after/pigmentation-01-440.webp" srcset="./assets/photos/before-after/pigmentation-01-440.webp 440w, ./assets/photos/before-after/pigmentation-01-880.webp 880w" sizes="(max-width: 560px) 70vw, (max-width: 1099px) 40vw, 232px" width="440" height="550" alt="Pigmentation, before and after treatment at Elyze" loading="lazy" decoding="async"></span>
-          <span class="rcard-body">
-            <span class="rcard-tag">Skin</span>
-            <h3>Pigmentation</h3>
-            <span class="rcard-desc">A dark patch on the cheek faded back to an even skin tone.</span>
-            <span class="rcard-foot"><button class="rcard-open" type="button">View result<span class="sr">: Pigmentation</span></button><span class="scard-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-          </span>
-        </li>
-        <li class="rcard" data-cat="skin" data-svc="Skin">
-          <span class="rcard-media"><img src="./assets/photos/before-after/dark-undereye-treatment-01-440.webp" srcset="./assets/photos/before-after/dark-undereye-treatment-01-440.webp 440w, ./assets/photos/before-after/dark-undereye-treatment-01-880.webp 880w" sizes="(max-width: 560px) 70vw, (max-width: 1099px) 40vw, 232px" width="440" height="550" alt="Dark under-eyes, before and after treatment at Elyze" loading="lazy" decoding="async"></span>
-          <span class="rcard-body">
-            <span class="rcard-tag">Skin</span>
-            <h3>Dark under-eyes</h3>
-            <span class="rcard-desc">Shadows and hollows under the eyes softened for a fresher look.</span>
-            <span class="rcard-foot"><button class="rcard-open" type="button">View result<span class="sr">: Dark under-eyes</span></button><span class="scard-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-          </span>
-        </li>
-        <li class="rcard" data-cat="lips" data-svc="Face">
-          <span class="rcard-media"><img src="./assets/photos/before-after/lip-filler-01-440.webp" srcset="./assets/photos/before-after/lip-filler-01-440.webp 440w, ./assets/photos/before-after/lip-filler-01-880.webp 880w" sizes="(max-width: 560px) 70vw, (max-width: 1099px) 40vw, 232px" width="440" height="550" alt="Lip filler, before and after treatment at Elyze" loading="lazy" decoding="async"></span>
-          <span class="rcard-body">
-            <span class="rcard-tag">Lips</span>
-            <h3>Lip filler</h3>
-            <span class="rcard-desc">Fuller, shapelier lips in profile that still look like her own.</span>
-            <span class="rcard-foot"><button class="rcard-open" type="button">View result<span class="sr">: Lip filler</span></button><span class="scard-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-          </span>
-        </li>
-        <li class="rcard" data-cat="lips" data-svc="Face">
-          <span class="rcard-media"><img src="./assets/photos/before-after/lip-filler-02-440.webp" srcset="./assets/photos/before-after/lip-filler-02-440.webp 440w, ./assets/photos/before-after/lip-filler-02-880.webp 880w" sizes="(max-width: 560px) 70vw, (max-width: 1099px) 40vw, 232px" width="440" height="550" alt="Lip definition, before and after treatment at Elyze" loading="lazy" decoding="async"></span>
-          <span class="rcard-body">
-            <span class="rcard-tag">Lips</span>
-            <h3>Lip definition</h3>
-            <span class="rcard-desc">A sharper lip outline with balanced volume, top and bottom.</span>
-            <span class="rcard-foot"><button class="rcard-open" type="button">View result<span class="sr">: Lip definition</span></button><span class="scard-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-          </span>
-        </li>
-        <li class="rcard" data-cat="contour" data-svc="Face">
-          <span class="rcard-media"><img src="./assets/photos/before-after/chin-filler-01-440.webp" srcset="./assets/photos/before-after/chin-filler-01-440.webp 440w, ./assets/photos/before-after/chin-filler-01-880.webp 880w" sizes="(max-width: 560px) 70vw, (max-width: 1099px) 40vw, 232px" width="440" height="550" alt="Chin filler, before and after treatment at Elyze" loading="lazy" decoding="async"></span>
-          <span class="rcard-body">
-            <span class="rcard-tag">Face contour</span>
-            <h3>Chin filler</h3>
-            <span class="rcard-desc">A stronger chin that gives the jawline a cleaner profile.</span>
-            <span class="rcard-foot"><button class="rcard-open" type="button">View result<span class="sr">: Chin filler</span></button><span class="scard-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-          </span>
-        </li>
-        <li class="rcard" data-cat="contour" data-svc="Face">
-          <span class="rcard-media"><img src="./assets/photos/before-after/double-chin-01-440.webp" srcset="./assets/photos/before-after/double-chin-01-440.webp 440w, ./assets/photos/before-after/double-chin-01-880.webp 880w" sizes="(max-width: 560px) 70vw, (max-width: 1099px) 40vw, 232px" width="440" height="550" alt="Double chin, before and after treatment at Elyze" loading="lazy" decoding="async"></span>
-          <span class="rcard-body">
-            <span class="rcard-tag">Face contour</span>
-            <h3>Double chin</h3>
-            <span class="rcard-desc">Fullness under the chin reduced for a defined neck line.</span>
-            <span class="rcard-foot"><button class="rcard-open" type="button">View result<span class="sr">: Double chin</span></button><span class="scard-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-          </span>
-        </li>
-        <li class="rcard" data-cat="contour" data-svc="Anti-aging">
-          <span class="rcard-media"><img src="./assets/photos/before-after/endolift-01-440.webp" srcset="./assets/photos/before-after/endolift-01-440.webp 440w, ./assets/photos/before-after/endolift-01-880.webp 880w" sizes="(max-width: 560px) 70vw, (max-width: 1099px) 40vw, 232px" width="440" height="550" alt="Neck tightening, before and after treatment at Elyze" loading="lazy" decoding="async"></span>
-          <span class="rcard-body">
-            <span class="rcard-tag">Face contour</span>
-            <h3>Neck tightening</h3>
-            <span class="rcard-desc">Loose skin on the neck firmed and smoothed.</span>
-            <span class="rcard-foot"><button class="rcard-open" type="button">View result<span class="sr">: Neck tightening</span></button><span class="scard-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-          </span>
-        </li>
-        <li class="rcard" data-cat="body" data-svc="Body">
-          <span class="rcard-media"><img src="./assets/photos/before-after/arm-lift-01-440.webp" srcset="./assets/photos/before-after/arm-lift-01-440.webp 440w, ./assets/photos/before-after/arm-lift-01-880.webp 880w" sizes="(max-width: 560px) 70vw, (max-width: 1099px) 40vw, 232px" width="440" height="550" alt="Arm contouring, before and after treatment at Elyze" loading="lazy" decoding="async"></span>
-          <span class="rcard-body">
-            <span class="rcard-tag">Body</span>
-            <h3>Arm contouring</h3>
-            <span class="rcard-desc">Upper arms slimmed and firmed, with a smoother outline.</span>
-            <span class="rcard-foot"><button class="rcard-open" type="button">View result<span class="sr">: Arm contouring</span></button><span class="scard-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-          </span>
-        </li>
-      </ul>
-      <p class="results-note">Photos shared with patient consent. Results vary from person to person.</p>
-    </div>
-  </section>
-
-  <dialog class="res-dialog" id="res-dialog" aria-labelledby="res-dialog-title">
-    <button class="doc-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div class="res-grid">
-      <figure class="res-photo"><img id="res-img" src="" alt="" width="880" height="1100"></figure>
-      <div class="res-body">
-        <p class="res-tag" id="res-tag"></p>
-        <h3 id="res-dialog-title"></h3>
-        <p class="res-desc" id="res-desc"></p>
-        <p class="res-fine">Every face is different. Your doctor will plan the treatment and number of sessions that suit you at your consultation.</p>
-        <div class="res-actions">
-          <a class="btn btn-gold" id="res-book" href="#book">Book a consultation</a>
-          <a class="btn res-wa" id="res-wa" href="https://wa.me/8801805048565" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Ask on WhatsApp</a>
-        </div>
-        <div class="res-nav">
-          <button type="button" class="res-step" id="res-prev" aria-label="Previous result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-          <span class="res-pos" id="res-pos" aria-live="polite"></span>
-          <button type="button" class="res-step" id="res-next" aria-label="Next result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        </div>
-      </div>
-    </div>
-  </dialog>
 
   <section class="doctors" id="doctors" data-bar="dark" aria-labelledby="doctors-title">
     <div class="deco-frame" aria-hidden="true"><svg class="tl" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1"><path d="M56 .5H18.5v18H.5V56"/><path d="M56 8.5H26.5v18h-18V56" opacity=".55"/><path d="M9.5 5.5l4 4-4 4-4-4z" fill="currentColor" stroke="none"/></svg><svg class="tr" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1"><path d="M56 .5H18.5v18H.5V56"/><path d="M56 8.5H26.5v18h-18V56" opacity=".55"/><path d="M9.5 5.5l4 4-4 4-4-4z" fill="currentColor" stroke="none"/></svg><svg class="bl" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1"><path d="M56 .5H18.5v18H.5V56"/><path d="M56 8.5H26.5v18h-18V56" opacity=".55"/><path d="M9.5 5.5l4 4-4 4-4-4z" fill="currentColor" stroke="none"/></svg><svg class="br" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1"><path d="M56 .5H18.5v18H.5V56"/><path d="M56 8.5H26.5v18h-18V56" opacity=".55"/><path d="M9.5 5.5l4 4-4 4-4-4z" fill="currentColor" stroke="none"/></svg></div>
@@ -1889,7 +1691,7 @@
           <li><a href="#signature">Signature treatments</a></li>
           <li><a href="./doctors/">Our doctors</a></li>
           <li><a href="#stories">Patient stories</a></li>
-          <li><a href="#results">Before &amp; after</a></li>
+          <li><a href="./before-after/">Before &amp; after</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#">Blog</a></li>
           <li><a href="#visit">Contact</a></li>
@@ -1954,7 +1756,7 @@
     <button class="icon-btn" data-close aria-label="Close menu"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
   <nav aria-label="Main">
-    <a href="#treatments">Treatments</a><a href="#signature">Signature treatments</a><a href="./doctors/">Doctors</a><a href="#results">Before &amp; after</a><a href="#about">About</a><a href="#">Blog</a><a href="#visit">Contact</a>
+    <a href="#treatments">Treatments</a><a href="#signature">Signature treatments</a><a href="./doctors/">Doctors</a><a href="./before-after/">Before &amp; after</a><a href="#about">About</a><a href="#">Blog</a><a href="#visit">Contact</a>
   </nav>
   <a class="btn btn-gold btn-lg" href="#book">Book a consultation</a>
 </div>
@@ -2151,7 +1953,7 @@
 
   /* gentle fade-up as sections come into view (skipped for reduced motion) */
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-    const els = document.querySelectorAll('.why-inner > div:first-child, .stat, .treat-head, .tcards li, .sig-head, .scards li, .stories-head, .reel, .greviews-head, .doctors-head, .doc, .docs-cta, .about-copy, .about-media, .about-facts li, .results-head, .results .chips, .rcard, .faq-intro, .faq-item, .book-head, .book-card, .book-side, .visit-head, .visit-photo, .visit-map');
+    const els = document.querySelectorAll('.why-inner > div:first-child, .stat, .treat-head, .tcards li, .sig-head, .scards li, .stories-head, .reel, .greviews-head, .doctors-head, .doc, .docs-cta, .about-copy, .about-media, .about-facts li, .faq-intro, .faq-item, .book-head, .book-card, .book-side, .visit-head, .visit-photo, .visit-map');
     const seen = new Map();
     els.forEach(el => { const n = seen.get(el.parentNode) || 0; seen.set(el.parentNode, n + 1); el.style.setProperty('--i', n); el.classList.add('rv'); });
     document.documentElement.classList.add('reveal-on');
@@ -2222,9 +2024,10 @@
     });
     document.addEventListener('pointerdown', e => dds.forEach(d => { if (!d.dd.contains(e.target)) d.close(false); }));
     const ddByName = n => dds.find(d => d.input.name === n);
-    window.elyzeDD = ddByName;
     /* coming from the doctors page: ?doctor=Dr.%20Name#book picks that doctor */
     const qDoc = new URLSearchParams(location.search).get('doctor'); if (qDoc) ddByName('doctor').set(qDoc);
+    /* coming from the before & after page: ?service=Skin#book picks that service */
+    const qSvc = new URLSearchParams(location.search).get('service'); if (qSvc) ddByName('service').set(qSvc);
 
     const q = $('bf-q'), sum = $('bf-sum'), done = $('book-done'), wrap = bookSec.querySelector('.book-form-wrap');
     let answer = 0;
@@ -2297,47 +2100,6 @@
   /* footer: current year */
   const fy = document.getElementById('foot-year'); if (fy) fy.textContent = new Date().getFullYear();
 
-  /* ---------- before & after: filters + popup with next / previous ---------- */
-  const resSec = document.getElementById('results');
-  if (resSec) {
-    const cards = [...resSec.querySelectorAll('.rcard')], rcount = document.getElementById('rcount'), rgrid = document.getElementById('rgrid');
-    const rdlg = document.getElementById('res-dialog'), rimg = document.getElementById('res-img');
-    let shown = cards.slice(), cur = 0, ropener = null;
-    resSec.querySelectorAll('.chip').forEach(chip => chip.addEventListener('click', () => {
-      resSec.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'));
-      const cat = chip.dataset.cat;
-      cards.forEach(c => { c.hidden = cat !== 'all' && c.dataset.cat !== cat; if (!c.hidden) c.classList.add('in'); });
-      shown = cards.filter(c => !c.hidden);
-      rcount.textContent = cat === 'all' ? 'Showing all ' + shown.length + ' results' : shown.length + (shown.length === 1 ? ' result' : ' results') + ' for ' + chip.textContent.toLowerCase();
-      rgrid.scrollTo({ left: 0, behavior: 'smooth' });
-    }));
-    const fill = i => {
-      cur = (i + shown.length) % shown.length;
-      const c = shown[cur], im = c.querySelector('img'), t = c.querySelector('h3').textContent;
-      rimg.src = im.getAttribute('src').replace('-440.webp', '-880.webp'); rimg.alt = im.alt;
-      document.getElementById('res-tag').textContent = c.querySelector('.rcard-tag').textContent;
-      document.getElementById('res-dialog-title').textContent = t;
-      document.getElementById('res-desc').textContent = c.querySelector('.rcard-desc').textContent;
-      document.getElementById('res-pos').textContent = (cur + 1) + ' / ' + shown.length;
-      document.getElementById('res-wa').href = 'https://wa.me/8801805048565?text=' + encodeURIComponent('Hello Elyze, I saw the ' + t.toLowerCase() + ' result on your website and would like to know more.');
-      const nx = shown[(cur + 1) % shown.length].querySelector('img'); (new Image()).src = nx.getAttribute('src').replace('-440.webp', '-880.webp');
-    };
-    cards.forEach(c => c.querySelector('.rcard-open').addEventListener('click', e => {
-      ropener = e.currentTarget; fill(shown.indexOf(c));
-      rdlg.showModal(); document.body.classList.add('dialog-open'); rdlg.scrollTop = 0;
-    }));
-    document.getElementById('res-prev').addEventListener('click', () => fill(cur - 1));
-    document.getElementById('res-next').addEventListener('click', () => fill(cur + 1));
-    rdlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') fill(cur - 1); if (e.key === 'ArrowRight') fill(cur + 1); });
-    rdlg.querySelector('.doc-close').addEventListener('click', () => rdlg.close());
-    rdlg.addEventListener('click', e => { if (e.target === rdlg) rdlg.close(); });
-    rdlg.addEventListener('close', () => { document.body.classList.remove('dialog-open'); if (ropener && !rdlg.dataset.noRefocus) ropener.focus(); delete rdlg.dataset.noRefocus; });
-    document.getElementById('res-book').addEventListener('click', () => {
-      const svc = shown[cur].dataset.svc, dd = window.elyzeDD && window.elyzeDD('service');
-      if (dd && svc) dd.set(svc);
-      rdlg.dataset.noRefocus = '1'; rdlg.close();
-    });
-  }
 </script>
 </body>
 </html>
